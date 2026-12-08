@@ -13,8 +13,9 @@ import (
 	context "context"
 	reflect "reflect"
 
-	model "github.com/cench-dev/avito-labs/internal/model"
 	gomock "go.uber.org/mock/gomock"
+
+	model "github.com/cench-dev/avito-labs/internal/model"
 )
 
 // MocktxManager is a mock of txManager interface.
@@ -105,6 +106,21 @@ func (m *MocktripRepository) CreateTripStatusHistory(ctx context.Context, params
 func (mr *MocktripRepositoryMockRecorder) CreateTripStatusHistory(ctx, params any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTripStatusHistory", reflect.TypeOf((*MocktripRepository)(nil).CreateTripStatusHistory), ctx, params)
+}
+
+// MarkCommandProcessed mocks base method.
+func (m *MocktripRepository) MarkCommandProcessed(ctx context.Context, commandID, tripID string) (bool, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "MarkCommandProcessed", ctx, commandID, tripID)
+	ret0, _ := ret[0].(bool)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// MarkCommandProcessed indicates an expected call of MarkCommandProcessed.
+func (mr *MocktripRepositoryMockRecorder) MarkCommandProcessed(ctx, commandID, tripID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "MarkCommandProcessed", reflect.TypeOf((*MocktripRepository)(nil).MarkCommandProcessed), ctx, commandID, tripID)
 }
 
 // MockbusinessMetrics is a mock of businessMetrics interface.

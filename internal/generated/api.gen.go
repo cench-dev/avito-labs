@@ -258,7 +258,6 @@ type MiddlewareFunc func(http.Handler) http.Handler
 
 // CreateTrip operation middleware
 func (siw *ServerInterfaceWrapper) CreateTrip(w http.ResponseWriter, r *http.Request) {
-
 	var err error
 	_ = err
 
@@ -299,7 +298,6 @@ func (siw *ServerInterfaceWrapper) CreateTrip(w http.ResponseWriter, r *http.Req
 
 // GetTrip operation middleware
 func (siw *ServerInterfaceWrapper) GetTrip(w http.ResponseWriter, r *http.Request) {
-
 	var err error
 	_ = err
 
@@ -325,7 +323,6 @@ func (siw *ServerInterfaceWrapper) GetTrip(w http.ResponseWriter, r *http.Reques
 
 // FinishTrip operation middleware
 func (siw *ServerInterfaceWrapper) FinishTrip(w http.ResponseWriter, r *http.Request) {
-
 	var err error
 	_ = err
 
@@ -351,7 +348,6 @@ func (siw *ServerInterfaceWrapper) FinishTrip(w http.ResponseWriter, r *http.Req
 
 // ListTripPositions operation middleware
 func (siw *ServerInterfaceWrapper) ListTripPositions(w http.ResponseWriter, r *http.Request) {
-
 	var err error
 	_ = err
 
@@ -377,7 +373,6 @@ func (siw *ServerInterfaceWrapper) ListTripPositions(w http.ResponseWriter, r *h
 
 // CreateTripPosition operation middleware
 func (siw *ServerInterfaceWrapper) CreateTripPosition(w http.ResponseWriter, r *http.Request) {
-
 	var err error
 	_ = err
 
@@ -403,7 +398,6 @@ func (siw *ServerInterfaceWrapper) CreateTripPosition(w http.ResponseWriter, r *
 
 // Health operation middleware
 func (siw *ServerInterfaceWrapper) Health(w http.ResponseWriter, r *http.Request) {
-
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.Health(w, r)
 	}))
@@ -417,7 +411,6 @@ func (siw *ServerInterfaceWrapper) Health(w http.ResponseWriter, r *http.Request
 
 // Ready operation middleware
 func (siw *ServerInterfaceWrapper) Ready(w http.ResponseWriter, r *http.Request) {
-
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.Ready(w, r)
 	}))

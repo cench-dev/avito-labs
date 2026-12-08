@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package trip.v1;
+
+option go_package = "github.com/cench-dev/avito-labs/internal/generated/tripv1;tripv1";
+
+import "google/protobuf/timestamp.proto";
+
+service TripService {
+  rpc CreateTrip(CreateTripRequest) returns (CreateTripResponse);
+  rpc GetTrip(GetTripRequest) returns (GetTripResponse);
+  rpc FinishTrip(FinishTripRequest) returns (FinishTripResponse);
+  rpc AddPosition(AddPositionRequest) returns (AddPositionResponse);
+  rpc ListPositions(ListPositionsRequest) returns (ListPositionsResponse);
+}
+
+message Coordinates {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+message CreateTripRequest {
+  string user_id = 1;
+  string driver_id = 2;
+  Coordinates start_point = 3;
+  Coordinates end_point = 4;
+  int64 price = 5;
+}
+
+message CreateTripResponse {
+  Trip trip = 1;
+}
+
+message GetTripRequest {
+  string id = 1;
+}
+
+message GetTripResponse {
+  Trip trip = 1;
+}
+
+message FinishTripRequest {
+  string id = 1;
+}
+
+message FinishTripResponse {
+  Trip trip = 1;
+}
+
+message Trip {
+  string id = 1;
+  string user_id = 2;
+  string driver_id = 3;
+  Coordinates start_point = 4;
+  Coordinates end_point = 5;
+  int64 price = 6;
+  string status = 7;
+  google.protobuf.Timestamp started_at = 8;
+  google.protobuf.Timestamp finished_at = 9;
+  google.protobuf.Timestamp last_position_at = 10;
+}
+
+message AddPositionRequest {
+  string trip_id = 1;
+  Coordinates coordinates = 2;
+  google.protobuf.Timestamp recorded_at = 3;
+}
+
+message AddPositionResponse {
+  TripPosition position = 1;
+}
+
+message TripPosition {
+  int64 id = 1;
+  string trip_id = 2;
+  Coordinates coordinates = 3;
+  google.protobuf.Timestamp recorded_at = 4;
+}
+
+message ListPositionsRequest {
+  string trip_id = 1;
+}
+
+message ListPositionsResponse {
+  repeated TripPosition positions = 1;
+}
