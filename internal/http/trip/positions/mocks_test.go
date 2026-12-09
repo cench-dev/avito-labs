@@ -13,8 +13,9 @@ import (
 	context "context"
 	reflect "reflect"
 
-	model "github.com/cench-dev/avito-labs/internal/model"
 	gomock "go.uber.org/mock/gomock"
+
+	model "github.com/cench-dev/avito-labs/internal/model"
 )
 
 // MockPositionUseCase is a mock of PositionUseCase interface.

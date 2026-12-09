@@ -12,22 +12,28 @@ type UseCase struct {
 	tripRepository tripRepository
 	txManager      txManager
 	metrics        businessMetrics
+	publisher      eventPublisher
 }
 
-func NewUseCase(repo tripRepository, manager txManager, metrics businessMetrics) *UseCase {
+func NewUseCase(repo tripRepository, manager txManager, metrics businessMetrics, publisher eventPublisher) *UseCase {
 	return &UseCase{
 		tripRepository: repo,
 		txManager:      manager,
 		metrics:        metrics,
+		publisher:      publisher,
 	}
 }
 
 func (uc *UseCase) Finish(ctx context.Context, tripID string, finishedAt time.Time) error {
+	var completedTrip model.Trip
 	res := uc.txManager.Do(ctx, func(ctx context.Context) error {
 		tripModel, err := uc.tripRepository.GetTrip(ctx, tripID)
 		if err != nil {
 			return err
 		}
+		completedTrip = tripModel
+		completedTrip.Status = string(tripDomain.StatusCompleted)
+		completedTrip.FinishedAt = &finishedAt
 
 		domainTrip := tripDomain.Trip{
 			Status:     tripDomain.Status(tripModel.Status),
@@ -53,6 +59,10 @@ func (uc *UseCase) Finish(ctx context.Context, tripID string, finishedAt time.Ti
 
 		if err := uc.tripRepository.CreateTripStatusHistory(ctx, tripStatusHistory); err != nil {
 			return err
+		}
+
+		if uc.publisher != nil {
+			_ = uc.publisher.PublishTripCompleted(ctx, completedTrip)
 		}
 
 		return nil

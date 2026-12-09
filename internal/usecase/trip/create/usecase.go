@@ -48,3 +48,45 @@ func (uc *UseCase) Create(ctx context.Context, trip model.Trip) error {
 
 	return nil
 }
+
+func (uc *UseCase) CreateFromCommand(ctx context.Context, commandID string, trip model.Trip) (bool, error) {
+	created := false
+
+	err := uc.txManager.Do(ctx, func(ctx context.Context) error {
+		isNew, err := uc.tripRepository.MarkCommandProcessed(ctx, commandID, trip.ID)
+		if err != nil {
+			return err
+		}
+
+		if !isNew {
+			return nil
+		}
+
+		if err := uc.tripRepository.CreateTrip(ctx, trip); err != nil {
+			return err
+		}
+
+		history := model.TripStatusHistory{
+			TripID:     trip.ID,
+			FromStatus: nil,
+			ToStatus:   trip.Status,
+			Reason:     nil,
+		}
+
+		if err := uc.tripRepository.CreateTripStatusHistory(ctx, history); err != nil {
+			return err
+		}
+
+		created = true
+		return nil
+	})
+	if err != nil {
+		return false, err
+	}
+
+	if created && uc.metrics != nil {
+		uc.metrics.RecordTripCreated(ctx)
+	}
+
+	return created, nil
+}

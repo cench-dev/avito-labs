@@ -14,8 +14,9 @@ import (
 	reflect "reflect"
 	time "time"
 
-	model "github.com/cench-dev/avito-labs/internal/model"
 	gomock "go.uber.org/mock/gomock"
+
+	model "github.com/cench-dev/avito-labs/internal/model"
 )
 
 // MockTripFinisher is a mock of TripFinisher interface.
