@@ -11,25 +11,23 @@ import (
 	pb "github.com/cench-dev/avito-labs/internal/generated/trip/v1"
 )
 
-func (s *Service) FinishTrip(ctx context.Context, req *pb.FinishTripRequest) (*pb.FinishTripResponse, error) {
+func (s *Service) FinishTrip(ctx context.Context, req *pb.FinishTripRequest) (*pb.Trip, error) {
 	if req == nil {
 		return nil, status.Error(codes.InvalidArgument, "request is required")
 	}
 
-	if _, err := uuid.Parse(req.Id); err != nil {
+	if _, err := uuid.Parse(req.TripId); err != nil {
 		return nil, status.Error(codes.InvalidArgument, "invalid trip id")
 	}
 
-	if err := s.finisher.Finish(ctx, req.Id, time.Now()); err != nil {
+	if err := s.finisher.Finish(ctx, req.TripId, time.Now()); err != nil {
 		return nil, mapError(err)
 	}
 
-	trip, err := s.getter.Get(ctx, req.Id)
+	trip, err := s.getter.Get(ctx, req.TripId)
 	if err != nil {
 		return nil, mapError(err)
 	}
 
-	return &pb.FinishTripResponse{
-		Trip: toProtoTrip(trip),
-	}, nil
+	return toProtoTrip(trip), nil
 }

@@ -103,7 +103,7 @@ func NewGRPCMetrics(meterProvider metric.MeterProvider) (*GRPCMetrics, error) {
 	meter := meterProvider.Meter("trip-service/grpc")
 
 	requestDuration, err := meter.Float64Histogram(
-		"grpc.server.request.duration",
+		"rpc.server.duration",
 		metric.WithUnit("s"),
 		metric.WithDescription("Duration of gRPC server requests"),
 	)
@@ -224,21 +224,31 @@ func (m *EventMetrics) RecordPublish(ctx context.Context, duration time.Duration
 
 type CommandMetrics struct {
 	commandsProcessed metric.Int64Counter
+	consumerLag       metric.Int64Gauge
 }
 
 func NewCommandMetrics(meterProvider metric.MeterProvider) (*CommandMetrics, error) {
 	meter := meterProvider.Meter("trip-service/kafka")
 
 	commandsProcessed, err := meter.Int64Counter(
-		"tripgo.commands.processed",
-		metric.WithDescription("Number of processed Kafka commands"),
+		"tripgo.commands.consumed",
+		metric.WithDescription("Number of consumed Kafka commands"),
 	)
 	if err != nil {
-		return nil, fmt.Errorf("create processed commands counter: %w", err)
+		return nil, fmt.Errorf("create consumed commands counter: %w", err)
+	}
+
+	consumerLag, err := meter.Int64Gauge(
+		"tripgo.consumer.lag",
+		metric.WithDescription("Number of unread Kafka messages"),
+	)
+	if err != nil {
+		return nil, fmt.Errorf("create consumer lag gauge: %w", err)
 	}
 
 	return &CommandMetrics{
 		commandsProcessed: commandsProcessed,
+		consumerLag:       consumerLag,
 	}, nil
 }
 
@@ -248,4 +258,8 @@ func (m *CommandMetrics) RecordCommandProcessed(ctx context.Context, result stri
 		1,
 		metric.WithAttributes(attribute.String("result", result)),
 	)
+}
+
+func (m *CommandMetrics) RecordConsumerLag(ctx context.Context, lag int64) {
+	m.consumerLag.Record(ctx, lag)
 }

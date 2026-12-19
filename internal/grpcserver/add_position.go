@@ -13,7 +13,7 @@ import (
 	"github.com/cench-dev/avito-labs/internal/model"
 )
 
-func (s *Service) AddPosition(ctx context.Context, req *pb.AddPositionRequest) (*pb.AddPositionResponse, error) {
+func (s *Service) AddPosition(ctx context.Context, req *pb.AddPositionRequest) (*pb.Position, error) {
 	if req == nil || req.Coordinates == nil {
 		return nil, status.Error(codes.InvalidArgument, "coordinates are required")
 	}
@@ -52,7 +52,5 @@ func (s *Service) AddPosition(ctx context.Context, req *pb.AddPositionRequest) (
 	s.worker.Cancel(position.TripID)
 	position.ID = id
 
-	return &pb.AddPositionResponse{
-		Position: toProtoPosition(position),
-	}, nil
+	return toProtoPosition(position), nil
 }

@@ -26,7 +26,7 @@ func (s *Service) ListPositions(ctx context.Context, req *pb.ListPositionsReques
 	}
 
 	response := &pb.ListPositionsResponse{
-		Positions: make([]*pb.TripPosition, 0, len(positions)),
+		Positions: make([]*pb.Position, 0, len(positions)),
 	}
 
 	for _, position := range positions {

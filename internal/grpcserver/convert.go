@@ -5,6 +5,7 @@ import (
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	tripDomain "github.com/cench-dev/avito-labs/internal/domain/trip"
 	pb "github.com/cench-dev/avito-labs/internal/generated/trip/v1"
 	"github.com/cench-dev/avito-labs/internal/model"
 )
@@ -23,8 +24,16 @@ func toProtoTrip(trip model.Trip) *pb.Trip {
 			Longitude: trip.EndLongitude,
 		},
 		Price:     trip.Price,
-		Status:    trip.Status,
 		StartedAt: timestamppb.New(trip.StartedAt),
+	}
+
+	switch trip.Status {
+	case string(tripDomain.StatusActive):
+		result.Status = pb.TripStatus_TRIP_STATUS_ACTIVE
+	case string(tripDomain.StatusCompleted):
+		result.Status = pb.TripStatus_TRIP_STATUS_COMPLETED
+	default:
+		result.Status = pb.TripStatus_TRIP_STATUS_UNSPECIFIED
 	}
 
 	if trip.FinishedAt != nil {
@@ -34,8 +43,8 @@ func toProtoTrip(trip model.Trip) *pb.Trip {
 	return result
 }
 
-func toProtoPosition(position model.TripPosition) *pb.TripPosition {
-	return &pb.TripPosition{
+func toProtoPosition(position model.TripPosition) *pb.Position {
+	return &pb.Position{
 		Id:     position.ID,
 		TripId: position.TripID,
 		Coordinates: &pb.Coordinates{

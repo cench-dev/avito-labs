@@ -8,7 +8,6 @@ package tripv1
 
 import (
 	context "context"
-
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,21 +19,25 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	TripService_CreateTrip_FullMethodName    = "/trip.v1.TripService/CreateTrip"
-	TripService_GetTrip_FullMethodName       = "/trip.v1.TripService/GetTrip"
-	TripService_FinishTrip_FullMethodName    = "/trip.v1.TripService/FinishTrip"
-	TripService_AddPosition_FullMethodName   = "/trip.v1.TripService/AddPosition"
-	TripService_ListPositions_FullMethodName = "/trip.v1.TripService/ListPositions"
+	TripService_CreateTrip_FullMethodName    = "/tripgo.trip.v1.TripService/CreateTrip"
+	TripService_GetTrip_FullMethodName       = "/tripgo.trip.v1.TripService/GetTrip"
+	TripService_FinishTrip_FullMethodName    = "/tripgo.trip.v1.TripService/FinishTrip"
+	TripService_AddPosition_FullMethodName   = "/tripgo.trip.v1.TripService/AddPosition"
+	TripService_ListPositions_FullMethodName = "/tripgo.trip.v1.TripService/ListPositions"
 )
 
 // TripServiceClient is the client API for TripService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Заготовка контракта для лабораторной работы 4.
+// В отличие от push.proto и trip_events.proto, это ВАШ контракт:
+// его можно и нужно дополнять. Требования — tasks/04-grpc-and-events, §4.1.
 type TripServiceClient interface {
-	CreateTrip(ctx context.Context, in *CreateTripRequest, opts ...grpc.CallOption) (*CreateTripResponse, error)
-	GetTrip(ctx context.Context, in *GetTripRequest, opts ...grpc.CallOption) (*GetTripResponse, error)
-	FinishTrip(ctx context.Context, in *FinishTripRequest, opts ...grpc.CallOption) (*FinishTripResponse, error)
-	AddPosition(ctx context.Context, in *AddPositionRequest, opts ...grpc.CallOption) (*AddPositionResponse, error)
+	CreateTrip(ctx context.Context, in *CreateTripRequest, opts ...grpc.CallOption) (*Trip, error)
+	GetTrip(ctx context.Context, in *GetTripRequest, opts ...grpc.CallOption) (*Trip, error)
+	FinishTrip(ctx context.Context, in *FinishTripRequest, opts ...grpc.CallOption) (*Trip, error)
+	AddPosition(ctx context.Context, in *AddPositionRequest, opts ...grpc.CallOption) (*Position, error)
 	ListPositions(ctx context.Context, in *ListPositionsRequest, opts ...grpc.CallOption) (*ListPositionsResponse, error)
 }
 
@@ -46,9 +49,9 @@ func NewTripServiceClient(cc grpc.ClientConnInterface) TripServiceClient {
 	return &tripServiceClient{cc}
 }
 
-func (c *tripServiceClient) CreateTrip(ctx context.Context, in *CreateTripRequest, opts ...grpc.CallOption) (*CreateTripResponse, error) {
+func (c *tripServiceClient) CreateTrip(ctx context.Context, in *CreateTripRequest, opts ...grpc.CallOption) (*Trip, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateTripResponse)
+	out := new(Trip)
 	err := c.cc.Invoke(ctx, TripService_CreateTrip_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -56,9 +59,9 @@ func (c *tripServiceClient) CreateTrip(ctx context.Context, in *CreateTripReques
 	return out, nil
 }
 
-func (c *tripServiceClient) GetTrip(ctx context.Context, in *GetTripRequest, opts ...grpc.CallOption) (*GetTripResponse, error) {
+func (c *tripServiceClient) GetTrip(ctx context.Context, in *GetTripRequest, opts ...grpc.CallOption) (*Trip, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetTripResponse)
+	out := new(Trip)
 	err := c.cc.Invoke(ctx, TripService_GetTrip_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -66,9 +69,9 @@ func (c *tripServiceClient) GetTrip(ctx context.Context, in *GetTripRequest, opt
 	return out, nil
 }
 
-func (c *tripServiceClient) FinishTrip(ctx context.Context, in *FinishTripRequest, opts ...grpc.CallOption) (*FinishTripResponse, error) {
+func (c *tripServiceClient) FinishTrip(ctx context.Context, in *FinishTripRequest, opts ...grpc.CallOption) (*Trip, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(FinishTripResponse)
+	out := new(Trip)
 	err := c.cc.Invoke(ctx, TripService_FinishTrip_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -76,9 +79,9 @@ func (c *tripServiceClient) FinishTrip(ctx context.Context, in *FinishTripReques
 	return out, nil
 }
 
-func (c *tripServiceClient) AddPosition(ctx context.Context, in *AddPositionRequest, opts ...grpc.CallOption) (*AddPositionResponse, error) {
+func (c *tripServiceClient) AddPosition(ctx context.Context, in *AddPositionRequest, opts ...grpc.CallOption) (*Position, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AddPositionResponse)
+	out := new(Position)
 	err := c.cc.Invoke(ctx, TripService_AddPosition_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -99,11 +102,15 @@ func (c *tripServiceClient) ListPositions(ctx context.Context, in *ListPositions
 // TripServiceServer is the server API for TripService service.
 // All implementations must embed UnimplementedTripServiceServer
 // for forward compatibility.
+//
+// Заготовка контракта для лабораторной работы 4.
+// В отличие от push.proto и trip_events.proto, это ВАШ контракт:
+// его можно и нужно дополнять. Требования — tasks/04-grpc-and-events, §4.1.
 type TripServiceServer interface {
-	CreateTrip(context.Context, *CreateTripRequest) (*CreateTripResponse, error)
-	GetTrip(context.Context, *GetTripRequest) (*GetTripResponse, error)
-	FinishTrip(context.Context, *FinishTripRequest) (*FinishTripResponse, error)
-	AddPosition(context.Context, *AddPositionRequest) (*AddPositionResponse, error)
+	CreateTrip(context.Context, *CreateTripRequest) (*Trip, error)
+	GetTrip(context.Context, *GetTripRequest) (*Trip, error)
+	FinishTrip(context.Context, *FinishTripRequest) (*Trip, error)
+	AddPosition(context.Context, *AddPositionRequest) (*Position, error)
 	ListPositions(context.Context, *ListPositionsRequest) (*ListPositionsResponse, error)
 	mustEmbedUnimplementedTripServiceServer()
 }
@@ -115,22 +122,18 @@ type TripServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedTripServiceServer struct{}
 
-func (UnimplementedTripServiceServer) CreateTrip(context.Context, *CreateTripRequest) (*CreateTripResponse, error) {
+func (UnimplementedTripServiceServer) CreateTrip(context.Context, *CreateTripRequest) (*Trip, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTrip not implemented")
 }
-
-func (UnimplementedTripServiceServer) GetTrip(context.Context, *GetTripRequest) (*GetTripResponse, error) {
+func (UnimplementedTripServiceServer) GetTrip(context.Context, *GetTripRequest) (*Trip, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTrip not implemented")
 }
-
-func (UnimplementedTripServiceServer) FinishTrip(context.Context, *FinishTripRequest) (*FinishTripResponse, error) {
+func (UnimplementedTripServiceServer) FinishTrip(context.Context, *FinishTripRequest) (*Trip, error) {
 	return nil, status.Error(codes.Unimplemented, "method FinishTrip not implemented")
 }
-
-func (UnimplementedTripServiceServer) AddPosition(context.Context, *AddPositionRequest) (*AddPositionResponse, error) {
+func (UnimplementedTripServiceServer) AddPosition(context.Context, *AddPositionRequest) (*Position, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddPosition not implemented")
 }
-
 func (UnimplementedTripServiceServer) ListPositions(context.Context, *ListPositionsRequest) (*ListPositionsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPositions not implemented")
 }
@@ -249,7 +252,7 @@ func _TripService_ListPositions_Handler(srv interface{}, ctx context.Context, de
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var TripService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "trip.v1.TripService",
+	ServiceName: "tripgo.trip.v1.TripService",
 	HandlerType: (*TripServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

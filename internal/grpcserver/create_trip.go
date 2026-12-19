@@ -14,7 +14,7 @@ import (
 	"github.com/cench-dev/avito-labs/internal/model"
 )
 
-func (s *Service) CreateTrip(ctx context.Context, req *pb.CreateTripRequest) (*pb.CreateTripResponse, error) {
+func (s *Service) CreateTrip(ctx context.Context, req *pb.CreateTripRequest) (*pb.Trip, error) {
 	if req == nil || req.StartPoint == nil || req.EndPoint == nil {
 		return nil, status.Error(codes.InvalidArgument, "start_point and end_point are required")
 	}
@@ -59,5 +59,5 @@ func (s *Service) CreateTrip(ctx context.Context, req *pb.CreateTripRequest) (*p
 		return nil, mapError(err)
 	}
 
-	return &pb.CreateTripResponse{Trip: toProtoTrip(trip)}, nil
+	return toProtoTrip(trip), nil
 }

@@ -7,13 +7,12 @@
 package pushv1
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -252,18 +251,15 @@ func file_push_v1_push_proto_rawDescGZIP() []byte {
 	return file_push_v1_push_proto_rawDescData
 }
 
-var (
-	file_push_v1_push_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-	file_push_v1_push_proto_msgTypes  = make([]protoimpl.MessageInfo, 3)
-	file_push_v1_push_proto_goTypes   = []any{
-		PushKind(0),                   // 0: tripgo.push.v1.PushKind
-		(*SendPushRequest)(nil),       // 1: tripgo.push.v1.SendPushRequest
-		(*SendPushResponse)(nil),      // 2: tripgo.push.v1.SendPushResponse
-		nil,                           // 3: tripgo.push.v1.SendPushRequest.DataEntry
-		(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
-	}
-)
-
+var file_push_v1_push_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_push_v1_push_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_push_v1_push_proto_goTypes = []any{
+	(PushKind)(0),                 // 0: tripgo.push.v1.PushKind
+	(*SendPushRequest)(nil),       // 1: tripgo.push.v1.SendPushRequest
+	(*SendPushResponse)(nil),      // 2: tripgo.push.v1.SendPushResponse
+	nil,                           // 3: tripgo.push.v1.SendPushRequest.DataEntry
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+}
 var file_push_v1_push_proto_depIdxs = []int32{
 	0, // 0: tripgo.push.v1.SendPushRequest.kind:type_name -> tripgo.push.v1.PushKind
 	3, // 1: tripgo.push.v1.SendPushRequest.data:type_name -> tripgo.push.v1.SendPushRequest.DataEntry

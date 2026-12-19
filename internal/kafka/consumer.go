@@ -61,12 +61,15 @@ func (c *Consumer) Run(ctx context.Context) error {
 
 		processErr := c.process(processCtx, message)
 
-		result := "success"
+		if c.metrics != nil {
+			c.metrics.RecordConsumerLag(processCtx, 0)
+		}
+		result := "ok"
 
 		if errors.Is(processErr, errDuplicateCommand) {
 			result = "duplicate"
 		} else if processErr != nil {
-			result = "error"
+			result = "dlq"
 
 			c.logger.Error(
 				"failed to process Kafka command, sending to DLQ",

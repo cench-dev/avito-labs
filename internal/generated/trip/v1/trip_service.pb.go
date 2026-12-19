@@ -7,13 +7,12 @@
 package tripv1
 
 import (
-	reflect "reflect"
-	sync "sync"
-	unsafe "unsafe"
-
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
+	reflect "reflect"
+	sync "sync"
+	unsafe "unsafe"
 )
 
 const (
@@ -22,6 +21,55 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type TripStatus int32
+
+const (
+	TripStatus_TRIP_STATUS_UNSPECIFIED TripStatus = 0
+	TripStatus_TRIP_STATUS_ACTIVE      TripStatus = 1
+	TripStatus_TRIP_STATUS_COMPLETED   TripStatus = 2
+)
+
+// Enum value maps for TripStatus.
+var (
+	TripStatus_name = map[int32]string{
+		0: "TRIP_STATUS_UNSPECIFIED",
+		1: "TRIP_STATUS_ACTIVE",
+		2: "TRIP_STATUS_COMPLETED",
+	}
+	TripStatus_value = map[string]int32{
+		"TRIP_STATUS_UNSPECIFIED": 0,
+		"TRIP_STATUS_ACTIVE":      1,
+		"TRIP_STATUS_COMPLETED":   2,
+	}
+)
+
+func (x TripStatus) Enum() *TripStatus {
+	p := new(TripStatus)
+	*p = x
+	return p
+}
+
+func (x TripStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TripStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_trip_v1_trip_service_proto_enumTypes[0].Descriptor()
+}
+
+func (TripStatus) Type() protoreflect.EnumType {
+	return &file_trip_v1_trip_service_proto_enumTypes[0]
+}
+
+func (x TripStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TripStatus.Descriptor instead.
+func (TripStatus) EnumDescriptor() ([]byte, []int) {
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{0}
+}
 
 type Coordinates struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -75,302 +123,6 @@ func (x *Coordinates) GetLongitude() float64 {
 	return 0
 }
 
-type CreateTripRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	DriverId      string                 `protobuf:"bytes,2,opt,name=driver_id,json=driverId,proto3" json:"driver_id,omitempty"`
-	StartPoint    *Coordinates           `protobuf:"bytes,3,opt,name=start_point,json=startPoint,proto3" json:"start_point,omitempty"`
-	EndPoint      *Coordinates           `protobuf:"bytes,4,opt,name=end_point,json=endPoint,proto3" json:"end_point,omitempty"`
-	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateTripRequest) Reset() {
-	*x = CreateTripRequest{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateTripRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateTripRequest) ProtoMessage() {}
-
-func (x *CreateTripRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateTripRequest.ProtoReflect.Descriptor instead.
-func (*CreateTripRequest) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *CreateTripRequest) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
-}
-
-func (x *CreateTripRequest) GetDriverId() string {
-	if x != nil {
-		return x.DriverId
-	}
-	return ""
-}
-
-func (x *CreateTripRequest) GetStartPoint() *Coordinates {
-	if x != nil {
-		return x.StartPoint
-	}
-	return nil
-}
-
-func (x *CreateTripRequest) GetEndPoint() *Coordinates {
-	if x != nil {
-		return x.EndPoint
-	}
-	return nil
-}
-
-func (x *CreateTripRequest) GetPrice() int64 {
-	if x != nil {
-		return x.Price
-	}
-	return 0
-}
-
-type CreateTripResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Trip          *Trip                  `protobuf:"bytes,1,opt,name=trip,proto3" json:"trip,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CreateTripResponse) Reset() {
-	*x = CreateTripResponse{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CreateTripResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CreateTripResponse) ProtoMessage() {}
-
-func (x *CreateTripResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CreateTripResponse.ProtoReflect.Descriptor instead.
-func (*CreateTripResponse) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *CreateTripResponse) GetTrip() *Trip {
-	if x != nil {
-		return x.Trip
-	}
-	return nil
-}
-
-type GetTripRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetTripRequest) Reset() {
-	*x = GetTripRequest{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetTripRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetTripRequest) ProtoMessage() {}
-
-func (x *GetTripRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetTripRequest.ProtoReflect.Descriptor instead.
-func (*GetTripRequest) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *GetTripRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type GetTripResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Trip          *Trip                  `protobuf:"bytes,1,opt,name=trip,proto3" json:"trip,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GetTripResponse) Reset() {
-	*x = GetTripResponse{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GetTripResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GetTripResponse) ProtoMessage() {}
-
-func (x *GetTripResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GetTripResponse.ProtoReflect.Descriptor instead.
-func (*GetTripResponse) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *GetTripResponse) GetTrip() *Trip {
-	if x != nil {
-		return x.Trip
-	}
-	return nil
-}
-
-type FinishTripRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FinishTripRequest) Reset() {
-	*x = FinishTripRequest{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FinishTripRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FinishTripRequest) ProtoMessage() {}
-
-func (x *FinishTripRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FinishTripRequest.ProtoReflect.Descriptor instead.
-func (*FinishTripRequest) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *FinishTripRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type FinishTripResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Trip          *Trip                  `protobuf:"bytes,1,opt,name=trip,proto3" json:"trip,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *FinishTripResponse) Reset() {
-	*x = FinishTripResponse{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *FinishTripResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*FinishTripResponse) ProtoMessage() {}
-
-func (x *FinishTripResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use FinishTripResponse.ProtoReflect.Descriptor instead.
-func (*FinishTripResponse) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *FinishTripResponse) GetTrip() *Trip {
-	if x != nil {
-		return x.Trip
-	}
-	return nil
-}
-
 type Trip struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -379,7 +131,7 @@ type Trip struct {
 	StartPoint     *Coordinates           `protobuf:"bytes,4,opt,name=start_point,json=startPoint,proto3" json:"start_point,omitempty"`
 	EndPoint       *Coordinates           `protobuf:"bytes,5,opt,name=end_point,json=endPoint,proto3" json:"end_point,omitempty"`
 	Price          int64                  `protobuf:"varint,6,opt,name=price,proto3" json:"price,omitempty"`
-	Status         string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
+	Status         TripStatus             `protobuf:"varint,7,opt,name=status,proto3,enum=tripgo.trip.v1.TripStatus" json:"status,omitempty"`
 	StartedAt      *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
 	FinishedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
 	LastPositionAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=last_position_at,json=lastPositionAt,proto3" json:"last_position_at,omitempty"`
@@ -389,7 +141,7 @@ type Trip struct {
 
 func (x *Trip) Reset() {
 	*x = Trip{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[7]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -401,7 +153,7 @@ func (x *Trip) String() string {
 func (*Trip) ProtoMessage() {}
 
 func (x *Trip) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[7]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -414,7 +166,7 @@ func (x *Trip) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Trip.ProtoReflect.Descriptor instead.
 func (*Trip) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{7}
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Trip) GetId() string {
@@ -459,11 +211,11 @@ func (x *Trip) GetPrice() int64 {
 	return 0
 }
 
-func (x *Trip) GetStatus() string {
+func (x *Trip) GetStatus() TripStatus {
 	if x != nil {
 		return x.Status
 	}
-	return ""
+	return TripStatus_TRIP_STATUS_UNSPECIFIED
 }
 
 func (x *Trip) GetStartedAt() *timestamppb.Timestamp {
@@ -487,6 +239,238 @@ func (x *Trip) GetLastPositionAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type Position struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	TripId        string                 `protobuf:"bytes,2,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
+	Coordinates   *Coordinates           `protobuf:"bytes,3,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
+	RecordedAt    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=recorded_at,json=recordedAt,proto3" json:"recorded_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Position) Reset() {
+	*x = Position{}
+	mi := &file_trip_v1_trip_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Position) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Position) ProtoMessage() {}
+
+func (x *Position) ProtoReflect() protoreflect.Message {
+	mi := &file_trip_v1_trip_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Position.ProtoReflect.Descriptor instead.
+func (*Position) Descriptor() ([]byte, []int) {
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Position) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Position) GetTripId() string {
+	if x != nil {
+		return x.TripId
+	}
+	return ""
+}
+
+func (x *Position) GetCoordinates() *Coordinates {
+	if x != nil {
+		return x.Coordinates
+	}
+	return nil
+}
+
+func (x *Position) GetRecordedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RecordedAt
+	}
+	return nil
+}
+
+type CreateTripRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	DriverId      string                 `protobuf:"bytes,2,opt,name=driver_id,json=driverId,proto3" json:"driver_id,omitempty"`
+	StartPoint    *Coordinates           `protobuf:"bytes,3,opt,name=start_point,json=startPoint,proto3" json:"start_point,omitempty"`
+	EndPoint      *Coordinates           `protobuf:"bytes,4,opt,name=end_point,json=endPoint,proto3" json:"end_point,omitempty"`
+	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateTripRequest) Reset() {
+	*x = CreateTripRequest{}
+	mi := &file_trip_v1_trip_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateTripRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateTripRequest) ProtoMessage() {}
+
+func (x *CreateTripRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_trip_v1_trip_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateTripRequest.ProtoReflect.Descriptor instead.
+func (*CreateTripRequest) Descriptor() ([]byte, []int) {
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CreateTripRequest) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *CreateTripRequest) GetDriverId() string {
+	if x != nil {
+		return x.DriverId
+	}
+	return ""
+}
+
+func (x *CreateTripRequest) GetStartPoint() *Coordinates {
+	if x != nil {
+		return x.StartPoint
+	}
+	return nil
+}
+
+func (x *CreateTripRequest) GetEndPoint() *Coordinates {
+	if x != nil {
+		return x.EndPoint
+	}
+	return nil
+}
+
+func (x *CreateTripRequest) GetPrice() int64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+type GetTripRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TripId        string                 `protobuf:"bytes,1,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTripRequest) Reset() {
+	*x = GetTripRequest{}
+	mi := &file_trip_v1_trip_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTripRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTripRequest) ProtoMessage() {}
+
+func (x *GetTripRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_trip_v1_trip_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTripRequest.ProtoReflect.Descriptor instead.
+func (*GetTripRequest) Descriptor() ([]byte, []int) {
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetTripRequest) GetTripId() string {
+	if x != nil {
+		return x.TripId
+	}
+	return ""
+}
+
+type FinishTripRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TripId        string                 `protobuf:"bytes,1,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishTripRequest) Reset() {
+	*x = FinishTripRequest{}
+	mi := &file_trip_v1_trip_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishTripRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishTripRequest) ProtoMessage() {}
+
+func (x *FinishTripRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_trip_v1_trip_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishTripRequest.ProtoReflect.Descriptor instead.
+func (*FinishTripRequest) Descriptor() ([]byte, []int) {
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *FinishTripRequest) GetTripId() string {
+	if x != nil {
+		return x.TripId
+	}
+	return ""
+}
+
 type AddPositionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TripId        string                 `protobuf:"bytes,1,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
@@ -498,7 +482,7 @@ type AddPositionRequest struct {
 
 func (x *AddPositionRequest) Reset() {
 	*x = AddPositionRequest{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[8]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -510,7 +494,7 @@ func (x *AddPositionRequest) String() string {
 func (*AddPositionRequest) ProtoMessage() {}
 
 func (x *AddPositionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[8]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -523,7 +507,7 @@ func (x *AddPositionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPositionRequest.ProtoReflect.Descriptor instead.
 func (*AddPositionRequest) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{8}
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *AddPositionRequest) GetTripId() string {
@@ -547,128 +531,19 @@ func (x *AddPositionRequest) GetRecordedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-type AddPositionResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Position      *TripPosition          `protobuf:"bytes,1,opt,name=position,proto3" json:"position,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddPositionResponse) Reset() {
-	*x = AddPositionResponse{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddPositionResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddPositionResponse) ProtoMessage() {}
-
-func (x *AddPositionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddPositionResponse.ProtoReflect.Descriptor instead.
-func (*AddPositionResponse) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *AddPositionResponse) GetPosition() *TripPosition {
-	if x != nil {
-		return x.Position
-	}
-	return nil
-}
-
-type TripPosition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	TripId        string                 `protobuf:"bytes,2,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
-	Coordinates   *Coordinates           `protobuf:"bytes,3,opt,name=coordinates,proto3" json:"coordinates,omitempty"`
-	RecordedAt    *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=recorded_at,json=recordedAt,proto3" json:"recorded_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TripPosition) Reset() {
-	*x = TripPosition{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TripPosition) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TripPosition) ProtoMessage() {}
-
-func (x *TripPosition) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TripPosition.ProtoReflect.Descriptor instead.
-func (*TripPosition) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *TripPosition) GetId() int64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
-func (x *TripPosition) GetTripId() string {
-	if x != nil {
-		return x.TripId
-	}
-	return ""
-}
-
-func (x *TripPosition) GetCoordinates() *Coordinates {
-	if x != nil {
-		return x.Coordinates
-	}
-	return nil
-}
-
-func (x *TripPosition) GetRecordedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.RecordedAt
-	}
-	return nil
-}
-
 type ListPositionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	TripId        string                 `protobuf:"bytes,1,opt,name=trip_id,json=tripId,proto3" json:"trip_id,omitempty"`
+	From          *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListPositionsRequest) Reset() {
 	*x = ListPositionsRequest{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[11]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -680,7 +555,7 @@ func (x *ListPositionsRequest) String() string {
 func (*ListPositionsRequest) ProtoMessage() {}
 
 func (x *ListPositionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[11]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -693,7 +568,7 @@ func (x *ListPositionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPositionsRequest.ProtoReflect.Descriptor instead.
 func (*ListPositionsRequest) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{11}
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListPositionsRequest) GetTripId() string {
@@ -703,16 +578,37 @@ func (x *ListPositionsRequest) GetTripId() string {
 	return ""
 }
 
+func (x *ListPositionsRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *ListPositionsRequest) GetTo() *timestamppb.Timestamp {
+	if x != nil {
+		return x.To
+	}
+	return nil
+}
+
+func (x *ListPositionsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
 type ListPositionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Positions     []*TripPosition        `protobuf:"bytes,1,rep,name=positions,proto3" json:"positions,omitempty"`
+	Positions     []*Position            `protobuf:"bytes,1,rep,name=positions,proto3" json:"positions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListPositionsResponse) Reset() {
 	*x = ListPositionsResponse{}
-	mi := &file_trip_v1_trip_service_proto_msgTypes[12]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -724,7 +620,7 @@ func (x *ListPositionsResponse) String() string {
 func (*ListPositionsResponse) ProtoMessage() {}
 
 func (x *ListPositionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_trip_v1_trip_service_proto_msgTypes[12]
+	mi := &file_trip_v1_trip_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -737,10 +633,10 @@ func (x *ListPositionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPositionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPositionsResponse) Descriptor() ([]byte, []int) {
-	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{12}
+	return file_trip_v1_trip_service_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ListPositionsResponse) GetPositions() []*TripPosition {
+func (x *ListPositionsResponse) GetPositions() []*Position {
 	if x != nil {
 		return x.Positions
 	}
@@ -751,67 +647,67 @@ var File_trip_v1_trip_service_proto protoreflect.FileDescriptor
 
 const file_trip_v1_trip_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1atrip/v1/trip_service.proto\x12\atrip.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"G\n" +
+	"\x1atrip/v1/trip_service.proto\x12\x0etripgo.trip.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"G\n" +
 	"\vCoordinates\x12\x1a\n" +
 	"\blatitude\x18\x01 \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\x02 \x01(\x01R\tlongitude\"\xc9\x01\n" +
-	"\x11CreateTripRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
-	"\tdriver_id\x18\x02 \x01(\tR\bdriverId\x125\n" +
-	"\vstart_point\x18\x03 \x01(\v2\x14.trip.v1.CoordinatesR\n" +
-	"startPoint\x121\n" +
-	"\tend_point\x18\x04 \x01(\v2\x14.trip.v1.CoordinatesR\bendPoint\x12\x14\n" +
-	"\x05price\x18\x05 \x01(\x03R\x05price\"7\n" +
-	"\x12CreateTripResponse\x12!\n" +
-	"\x04trip\x18\x01 \x01(\v2\r.trip.v1.TripR\x04trip\" \n" +
-	"\x0eGetTripRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"4\n" +
-	"\x0fGetTripResponse\x12!\n" +
-	"\x04trip\x18\x01 \x01(\v2\r.trip.v1.TripR\x04trip\"#\n" +
-	"\x11FinishTripRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"7\n" +
-	"\x12FinishTripResponse\x12!\n" +
-	"\x04trip\x18\x01 \x01(\v2\r.trip.v1.TripR\x04trip\"\xa2\x03\n" +
+	"\tlongitude\x18\x02 \x01(\x01R\tlongitude\"\xcc\x03\n" +
 	"\x04Trip\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1b\n" +
-	"\tdriver_id\x18\x03 \x01(\tR\bdriverId\x125\n" +
-	"\vstart_point\x18\x04 \x01(\v2\x14.trip.v1.CoordinatesR\n" +
-	"startPoint\x121\n" +
-	"\tend_point\x18\x05 \x01(\v2\x14.trip.v1.CoordinatesR\bendPoint\x12\x14\n" +
-	"\x05price\x18\x06 \x01(\x03R\x05price\x12\x16\n" +
-	"\x06status\x18\a \x01(\tR\x06status\x129\n" +
+	"\tdriver_id\x18\x03 \x01(\tR\bdriverId\x12<\n" +
+	"\vstart_point\x18\x04 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\n" +
+	"startPoint\x128\n" +
+	"\tend_point\x18\x05 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\bendPoint\x12\x14\n" +
+	"\x05price\x18\x06 \x01(\x03R\x05price\x122\n" +
+	"\x06status\x18\a \x01(\x0e2\x1a.tripgo.trip.v1.TripStatusR\x06status\x129\n" +
 	"\n" +
 	"started_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x12;\n" +
 	"\vfinished_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"finishedAt\x12D\n" +
 	"\x10last_position_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\x0elastPositionAt\"\xa2\x01\n" +
-	"\x12AddPositionRequest\x12\x17\n" +
-	"\atrip_id\x18\x01 \x01(\tR\x06tripId\x126\n" +
-	"\vcoordinates\x18\x02 \x01(\v2\x14.trip.v1.CoordinatesR\vcoordinates\x12;\n" +
-	"\vrecorded_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"recordedAt\"H\n" +
-	"\x13AddPositionResponse\x121\n" +
-	"\bposition\x18\x01 \x01(\v2\x15.trip.v1.TripPositionR\bposition\"\xac\x01\n" +
-	"\fTripPosition\x12\x0e\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\x0elastPositionAt\"\xaf\x01\n" +
+	"\bPosition\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x17\n" +
-	"\atrip_id\x18\x02 \x01(\tR\x06tripId\x126\n" +
-	"\vcoordinates\x18\x03 \x01(\v2\x14.trip.v1.CoordinatesR\vcoordinates\x12;\n" +
+	"\atrip_id\x18\x02 \x01(\tR\x06tripId\x12=\n" +
+	"\vcoordinates\x18\x03 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\vcoordinates\x12;\n" +
 	"\vrecorded_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"recordedAt\"/\n" +
+	"recordedAt\"\xd7\x01\n" +
+	"\x11CreateTripRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
+	"\tdriver_id\x18\x02 \x01(\tR\bdriverId\x12<\n" +
+	"\vstart_point\x18\x03 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\n" +
+	"startPoint\x128\n" +
+	"\tend_point\x18\x04 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\bendPoint\x12\x14\n" +
+	"\x05price\x18\x05 \x01(\x03R\x05price\")\n" +
+	"\x0eGetTripRequest\x12\x17\n" +
+	"\atrip_id\x18\x01 \x01(\tR\x06tripId\",\n" +
+	"\x11FinishTripRequest\x12\x17\n" +
+	"\atrip_id\x18\x01 \x01(\tR\x06tripId\"\xa9\x01\n" +
+	"\x12AddPositionRequest\x12\x17\n" +
+	"\atrip_id\x18\x01 \x01(\tR\x06tripId\x12=\n" +
+	"\vcoordinates\x18\x02 \x01(\v2\x1b.tripgo.trip.v1.CoordinatesR\vcoordinates\x12;\n" +
+	"\vrecorded_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"recordedAt\"\xa1\x01\n" +
 	"\x14ListPositionsRequest\x12\x17\n" +
-	"\atrip_id\x18\x01 \x01(\tR\x06tripId\"L\n" +
-	"\x15ListPositionsResponse\x123\n" +
-	"\tpositions\x18\x01 \x03(\v2\x15.trip.v1.TripPositionR\tpositions2\xf3\x02\n" +
+	"\atrip_id\x18\x01 \x01(\tR\x06tripId\x12.\n" +
+	"\x04from\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12*\n" +
+	"\x02to\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x02to\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"O\n" +
+	"\x15ListPositionsResponse\x126\n" +
+	"\tpositions\x18\x01 \x03(\v2\x18.tripgo.trip.v1.PositionR\tpositions*\\\n" +
+	"\n" +
+	"TripStatus\x12\x1b\n" +
+	"\x17TRIP_STATUS_UNSPECIFIED\x10\x00\x12\x16\n" +
+	"\x12TRIP_STATUS_ACTIVE\x10\x01\x12\x19\n" +
+	"\x15TRIP_STATUS_COMPLETED\x10\x022\x87\x03\n" +
 	"\vTripService\x12E\n" +
 	"\n" +
-	"CreateTrip\x12\x1a.trip.v1.CreateTripRequest\x1a\x1b.trip.v1.CreateTripResponse\x12<\n" +
-	"\aGetTrip\x12\x17.trip.v1.GetTripRequest\x1a\x18.trip.v1.GetTripResponse\x12E\n" +
+	"CreateTrip\x12!.tripgo.trip.v1.CreateTripRequest\x1a\x14.tripgo.trip.v1.Trip\x12?\n" +
+	"\aGetTrip\x12\x1e.tripgo.trip.v1.GetTripRequest\x1a\x14.tripgo.trip.v1.Trip\x12E\n" +
 	"\n" +
-	"FinishTrip\x12\x1a.trip.v1.FinishTripRequest\x1a\x1b.trip.v1.FinishTripResponse\x12H\n" +
-	"\vAddPosition\x12\x1b.trip.v1.AddPositionRequest\x1a\x1c.trip.v1.AddPositionResponse\x12N\n" +
-	"\rListPositions\x12\x1d.trip.v1.ListPositionsRequest\x1a\x1e.trip.v1.ListPositionsResponseBBZ@github.com/cench-dev/avito-labs/internal/generated/tripv1;tripv1b\x06proto3"
+	"FinishTrip\x12!.tripgo.trip.v1.FinishTripRequest\x1a\x14.tripgo.trip.v1.Trip\x12K\n" +
+	"\vAddPosition\x12\".tripgo.trip.v1.AddPositionRequest\x1a\x18.tripgo.trip.v1.Position\x12\\\n" +
+	"\rListPositions\x12$.tripgo.trip.v1.ListPositionsRequest\x1a%.tripgo.trip.v1.ListPositionsResponseBCZAgithub.com/cench-dev/avito-labs/internal/generated/trip/v1;tripv1b\x06proto3"
 
 var (
 	file_trip_v1_trip_service_proto_rawDescOnce sync.Once
@@ -825,58 +721,52 @@ func file_trip_v1_trip_service_proto_rawDescGZIP() []byte {
 	return file_trip_v1_trip_service_proto_rawDescData
 }
 
-var (
-	file_trip_v1_trip_service_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
-	file_trip_v1_trip_service_proto_goTypes  = []any{
-		(*Coordinates)(nil),           // 0: trip.v1.Coordinates
-		(*CreateTripRequest)(nil),     // 1: trip.v1.CreateTripRequest
-		(*CreateTripResponse)(nil),    // 2: trip.v1.CreateTripResponse
-		(*GetTripRequest)(nil),        // 3: trip.v1.GetTripRequest
-		(*GetTripResponse)(nil),       // 4: trip.v1.GetTripResponse
-		(*FinishTripRequest)(nil),     // 5: trip.v1.FinishTripRequest
-		(*FinishTripResponse)(nil),    // 6: trip.v1.FinishTripResponse
-		(*Trip)(nil),                  // 7: trip.v1.Trip
-		(*AddPositionRequest)(nil),    // 8: trip.v1.AddPositionRequest
-		(*AddPositionResponse)(nil),   // 9: trip.v1.AddPositionResponse
-		(*TripPosition)(nil),          // 10: trip.v1.TripPosition
-		(*ListPositionsRequest)(nil),  // 11: trip.v1.ListPositionsRequest
-		(*ListPositionsResponse)(nil), // 12: trip.v1.ListPositionsResponse
-		(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
-	}
-)
-
+var file_trip_v1_trip_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_trip_v1_trip_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_trip_v1_trip_service_proto_goTypes = []any{
+	(TripStatus)(0),               // 0: tripgo.trip.v1.TripStatus
+	(*Coordinates)(nil),           // 1: tripgo.trip.v1.Coordinates
+	(*Trip)(nil),                  // 2: tripgo.trip.v1.Trip
+	(*Position)(nil),              // 3: tripgo.trip.v1.Position
+	(*CreateTripRequest)(nil),     // 4: tripgo.trip.v1.CreateTripRequest
+	(*GetTripRequest)(nil),        // 5: tripgo.trip.v1.GetTripRequest
+	(*FinishTripRequest)(nil),     // 6: tripgo.trip.v1.FinishTripRequest
+	(*AddPositionRequest)(nil),    // 7: tripgo.trip.v1.AddPositionRequest
+	(*ListPositionsRequest)(nil),  // 8: tripgo.trip.v1.ListPositionsRequest
+	(*ListPositionsResponse)(nil), // 9: tripgo.trip.v1.ListPositionsResponse
+	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
+}
 var file_trip_v1_trip_service_proto_depIdxs = []int32{
-	0,  // 0: trip.v1.CreateTripRequest.start_point:type_name -> trip.v1.Coordinates
-	0,  // 1: trip.v1.CreateTripRequest.end_point:type_name -> trip.v1.Coordinates
-	7,  // 2: trip.v1.CreateTripResponse.trip:type_name -> trip.v1.Trip
-	7,  // 3: trip.v1.GetTripResponse.trip:type_name -> trip.v1.Trip
-	7,  // 4: trip.v1.FinishTripResponse.trip:type_name -> trip.v1.Trip
-	0,  // 5: trip.v1.Trip.start_point:type_name -> trip.v1.Coordinates
-	0,  // 6: trip.v1.Trip.end_point:type_name -> trip.v1.Coordinates
-	13, // 7: trip.v1.Trip.started_at:type_name -> google.protobuf.Timestamp
-	13, // 8: trip.v1.Trip.finished_at:type_name -> google.protobuf.Timestamp
-	13, // 9: trip.v1.Trip.last_position_at:type_name -> google.protobuf.Timestamp
-	0,  // 10: trip.v1.AddPositionRequest.coordinates:type_name -> trip.v1.Coordinates
-	13, // 11: trip.v1.AddPositionRequest.recorded_at:type_name -> google.protobuf.Timestamp
-	10, // 12: trip.v1.AddPositionResponse.position:type_name -> trip.v1.TripPosition
-	0,  // 13: trip.v1.TripPosition.coordinates:type_name -> trip.v1.Coordinates
-	13, // 14: trip.v1.TripPosition.recorded_at:type_name -> google.protobuf.Timestamp
-	10, // 15: trip.v1.ListPositionsResponse.positions:type_name -> trip.v1.TripPosition
-	1,  // 16: trip.v1.TripService.CreateTrip:input_type -> trip.v1.CreateTripRequest
-	3,  // 17: trip.v1.TripService.GetTrip:input_type -> trip.v1.GetTripRequest
-	5,  // 18: trip.v1.TripService.FinishTrip:input_type -> trip.v1.FinishTripRequest
-	8,  // 19: trip.v1.TripService.AddPosition:input_type -> trip.v1.AddPositionRequest
-	11, // 20: trip.v1.TripService.ListPositions:input_type -> trip.v1.ListPositionsRequest
-	2,  // 21: trip.v1.TripService.CreateTrip:output_type -> trip.v1.CreateTripResponse
-	4,  // 22: trip.v1.TripService.GetTrip:output_type -> trip.v1.GetTripResponse
-	6,  // 23: trip.v1.TripService.FinishTrip:output_type -> trip.v1.FinishTripResponse
-	9,  // 24: trip.v1.TripService.AddPosition:output_type -> trip.v1.AddPositionResponse
-	12, // 25: trip.v1.TripService.ListPositions:output_type -> trip.v1.ListPositionsResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	1,  // 0: tripgo.trip.v1.Trip.start_point:type_name -> tripgo.trip.v1.Coordinates
+	1,  // 1: tripgo.trip.v1.Trip.end_point:type_name -> tripgo.trip.v1.Coordinates
+	0,  // 2: tripgo.trip.v1.Trip.status:type_name -> tripgo.trip.v1.TripStatus
+	10, // 3: tripgo.trip.v1.Trip.started_at:type_name -> google.protobuf.Timestamp
+	10, // 4: tripgo.trip.v1.Trip.finished_at:type_name -> google.protobuf.Timestamp
+	10, // 5: tripgo.trip.v1.Trip.last_position_at:type_name -> google.protobuf.Timestamp
+	1,  // 6: tripgo.trip.v1.Position.coordinates:type_name -> tripgo.trip.v1.Coordinates
+	10, // 7: tripgo.trip.v1.Position.recorded_at:type_name -> google.protobuf.Timestamp
+	1,  // 8: tripgo.trip.v1.CreateTripRequest.start_point:type_name -> tripgo.trip.v1.Coordinates
+	1,  // 9: tripgo.trip.v1.CreateTripRequest.end_point:type_name -> tripgo.trip.v1.Coordinates
+	1,  // 10: tripgo.trip.v1.AddPositionRequest.coordinates:type_name -> tripgo.trip.v1.Coordinates
+	10, // 11: tripgo.trip.v1.AddPositionRequest.recorded_at:type_name -> google.protobuf.Timestamp
+	10, // 12: tripgo.trip.v1.ListPositionsRequest.from:type_name -> google.protobuf.Timestamp
+	10, // 13: tripgo.trip.v1.ListPositionsRequest.to:type_name -> google.protobuf.Timestamp
+	3,  // 14: tripgo.trip.v1.ListPositionsResponse.positions:type_name -> tripgo.trip.v1.Position
+	4,  // 15: tripgo.trip.v1.TripService.CreateTrip:input_type -> tripgo.trip.v1.CreateTripRequest
+	5,  // 16: tripgo.trip.v1.TripService.GetTrip:input_type -> tripgo.trip.v1.GetTripRequest
+	6,  // 17: tripgo.trip.v1.TripService.FinishTrip:input_type -> tripgo.trip.v1.FinishTripRequest
+	7,  // 18: tripgo.trip.v1.TripService.AddPosition:input_type -> tripgo.trip.v1.AddPositionRequest
+	8,  // 19: tripgo.trip.v1.TripService.ListPositions:input_type -> tripgo.trip.v1.ListPositionsRequest
+	2,  // 20: tripgo.trip.v1.TripService.CreateTrip:output_type -> tripgo.trip.v1.Trip
+	2,  // 21: tripgo.trip.v1.TripService.GetTrip:output_type -> tripgo.trip.v1.Trip
+	2,  // 22: tripgo.trip.v1.TripService.FinishTrip:output_type -> tripgo.trip.v1.Trip
+	3,  // 23: tripgo.trip.v1.TripService.AddPosition:output_type -> tripgo.trip.v1.Position
+	9,  // 24: tripgo.trip.v1.TripService.ListPositions:output_type -> tripgo.trip.v1.ListPositionsResponse
+	20, // [20:25] is the sub-list for method output_type
+	15, // [15:20] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_trip_v1_trip_service_proto_init() }
@@ -889,13 +779,14 @@ func file_trip_v1_trip_service_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_trip_v1_trip_service_proto_rawDesc), len(file_trip_v1_trip_service_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   13,
+			NumEnums:      1,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_trip_v1_trip_service_proto_goTypes,
 		DependencyIndexes: file_trip_v1_trip_service_proto_depIdxs,
+		EnumInfos:         file_trip_v1_trip_service_proto_enumTypes,
 		MessageInfos:      file_trip_v1_trip_service_proto_msgTypes,
 	}.Build()
 	File_trip_v1_trip_service_proto = out.File

@@ -16,7 +16,7 @@ func mapError(err error) error {
 	case errors.Is(err, tripDomain.ErrAlreadyCompleted):
 		return status.Error(codes.FailedPrecondition, err.Error())
 	case errors.Is(err, tripDomain.ErrDriverBusy):
-		return status.Error(codes.FailedPrecondition, err.Error())
+		return status.Error(codes.AlreadyExists, err.Error())
 	default:
 		return status.Error(codes.Internal, "internal server error")
 	}
