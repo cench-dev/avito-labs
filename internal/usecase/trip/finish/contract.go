@@ -21,4 +21,8 @@ type businessMetrics interface {
 	RecordTripCompleted(ctx context.Context)
 }
 
+type eventPublisher interface {
+	PublishTripCompleted(ctx context.Context, trip model.Trip) error
+}
+
 //go:generate go run go.uber.org/mock/mockgen -source=contract.go -destination=mocks_test.go -package=finish

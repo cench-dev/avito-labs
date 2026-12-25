@@ -13,6 +13,7 @@ type txManager interface {
 type tripRepository interface {
 	CreateTrip(ctx context.Context, params model.Trip) error
 	CreateTripStatusHistory(ctx context.Context, params model.TripStatusHistory) error
+	MarkCommandProcessed(ctx context.Context, commandID, tripID string) (bool, error)
 }
 
 type businessMetrics interface {

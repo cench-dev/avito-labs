@@ -27,6 +27,13 @@ type Config struct {
 	PushHTTPURL             string
 	PushAdminURL            string
 	PushRequestTimeout      time.Duration
+	GRPCAddr                string
+	PushGRPCAddr            string
+	BrokerBrokers           string
+	TripEventsTopic         string
+	TripCommandsTopic       string
+	TripCommandsDLQTopic    string
+	ConsumerGroup           string
 }
 
 func Load() (Config, error) {
@@ -114,6 +121,13 @@ func Load() (Config, error) {
 
 	pushHTTPURL := getEnvString("PUSH_HTTP_URL", "http://localhost:8090")
 	pushAdminURL := getEnvString("PUSH_ADMIN_URL", "http://localhost:8091")
+	grpcAddr := getEnvString("GRPC_ADDR", ":9091")
+	pushGRPCAddr := getEnvString("PUSH_GRPC_ADDR", "localhost:9095")
+	brokerBrokers := getEnvString("BROKER_BROKERS", "localhost:19092")
+	tripEventsTopic := getEnvString("TRIP_EVENTS_TOPIC", "trip.events.v1")
+	tripCommandsTopic := getEnvString("TRIP_COMMANDS_TOPIC", "trip.commands.v1")
+	tripCommandsDLQTopic := getEnvString("TRIP_COMMANDS_DLQ_TOPIC", "trip.commands.v1.dlq")
+	consumerGroup := getEnvString("CONSUMER_GROUP", "trip-service")
 
 	return Config{
 		HTTPAddr:                httpAddress,
@@ -135,6 +149,13 @@ func Load() (Config, error) {
 		PushRequestTimeout:      pushRequestTimeout,
 		PushHTTPURL:             pushHTTPURL,
 		PushAdminURL:            pushAdminURL,
+		GRPCAddr:                grpcAddr,
+		PushGRPCAddr:            pushGRPCAddr,
+		BrokerBrokers:           brokerBrokers,
+		TripEventsTopic:         tripEventsTopic,
+		TripCommandsTopic:       tripCommandsTopic,
+		TripCommandsDLQTopic:    tripCommandsDLQTopic,
+		ConsumerGroup:           consumerGroup,
 	}, nil
 }
 

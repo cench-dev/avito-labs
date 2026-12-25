@@ -80,7 +80,7 @@ func TestUseCase_Finish(t *testing.T) {
 					Times(0)
 			}
 
-			err := NewUseCase(repo, tx, metrics).Finish(
+			err := NewUseCase(repo, tx, metrics, nil).Finish(
 				context.Background(),
 				"trip-1",
 				finishedAt,

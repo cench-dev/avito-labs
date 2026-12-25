@@ -331,3 +331,38 @@ func (r *TripRepository) UpdateLastPositionAt(
 
 	return err
 }
+
+func (r *TripRepository) MarkCommandProcessed(
+	ctx context.Context,
+	commandID string,
+	tripID string,
+) (bool, error) {
+	parsedCommandID, err := uuid.Parse(commandID)
+	if err != nil {
+		return false, err
+	}
+
+	parsedTripID, err := uuid.Parse(tripID)
+	if err != nil {
+		return false, err
+	}
+
+	ctx, cancel := context.WithTimeout(ctx, r.queryTimeout)
+	defer cancel()
+
+	executor := txmanager.ExecutorFromContext(ctx, r.pool)
+
+	tag, err := executor.Exec(ctx, `
+        INSERT INTO processed_commands (command_id, trip_id)
+        VALUES ($1, $2)
+        ON CONFLICT (command_id) DO NOTHING
+    `,
+		pgtype.UUID{Bytes: parsedCommandID, Valid: true},
+		pgtype.UUID{Bytes: parsedTripID, Valid: true},
+	)
+	if err != nil {
+		return false, err
+	}
+
+	return tag.RowsAffected() == 1, nil
+}

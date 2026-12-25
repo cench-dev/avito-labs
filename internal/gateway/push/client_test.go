@@ -2,96 +2,122 @@ package push
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
-	"net/http"
-	"net/http/httptest"
-	"strings"
+	"log/slog"
+	"net"
 	"testing"
 	"time"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	pb "github.com/cench-dev/avito-labs/internal/generated/push/v1"
 )
 
+type testPushServer struct {
+	pb.UnimplementedPushServiceServer
+	request *pb.SendPushRequest
+	err     error
+}
+
+func (s *testPushServer) SendPush(_ context.Context, req *pb.SendPushRequest) (*pb.SendPushResponse, error) {
+	s.request = req
+	if s.err != nil {
+		return nil, s.err
+	}
+	return &pb.SendPushResponse{
+		MessageId:  "message-123",
+		AcceptedAt: nil,
+	}, nil
+}
+
+func startTestServer(t *testing.T, srv *testPushServer) string {
+	t.Helper()
+
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen: %v", err)
+	}
+
+	server := grpc.NewServer()
+	pb.RegisterPushServiceServer(server, srv)
+
+	go func() {
+		_ = server.Serve(listener)
+	}()
+
+	t.Cleanup(func() {
+		server.Stop()
+		_ = listener.Close()
+	})
+
+	return listener.Addr().String()
+}
+
 func TestClientSendSuccess(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			t.Errorf("method = %s, want POST", r.Method)
-		}
-
-		if r.URL.Path != "/api/v1/push" {
-			t.Errorf("path = %s, want /api/v1/push", r.URL.Path)
-		}
-
-		if got := r.Header.Get("Content-Type"); got != "application/json" {
-			t.Errorf("Content-Type = %s, want application/json", got)
-		}
-
-		var body request
-		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-			t.Errorf("decode request body: %v", err)
-			return
-		}
-
-		if body.RequestID == "" {
-			t.Error("request_id is empty")
-		}
-		if body.RecipientID != "driver-123" {
-			t.Errorf("recipient_id = %s, want driver-123", body.RecipientID)
-		}
-		if body.Kind != "REQUEST_POSITION" {
-			t.Errorf("kind = %s, want REQUEST_POSITION", body.Kind)
-		}
-		if body.Data["trip_id"] != "trip-123" {
-			t.Errorf("data.trip_id = %s, want trip-123", body.Data["trip_id"])
-		}
-
-		w.WriteHeader(http.StatusAccepted)
-	}))
-	defer server.Close()
-
-	client := NewClient(server.URL, time.Second)
+	pushServer := &testPushServer{}
+	client, err := NewClient(startTestServer(t, pushServer), time.Second, nil, slog.Default())
+	if err != nil {
+		t.Fatalf("NewClient(): %v", err)
+	}
 	defer client.Close()
 
 	if err := client.Send(context.Background(), "trip-123", "driver-123"); err != nil {
-		t.Fatalf("Send() error = %v", err)
+		t.Fatalf("Send(): %v", err)
+	}
+
+	req := pushServer.request
+	if req == nil {
+		t.Fatal("SendPush was not called")
+	}
+	if req.RequestId == "" {
+		t.Error("request_id is empty")
+	}
+	if req.RecipientId != "driver-123" {
+		t.Errorf("recipient_id = %q, want driver-123", req.RecipientId)
+	}
+	if req.Kind != pb.PushKind_PUSH_KIND_REQUEST_POSITION {
+		t.Errorf("kind = %v, want REQUEST_POSITION", req.Kind)
+	}
+	if req.Data["trip_id"] != "trip-123" {
+		t.Errorf("data.trip_id = %q, want trip-123", req.Data["trip_id"])
 	}
 }
 
-func TestClientSendHTTPError(t *testing.T) {
-	for _, status := range []int{
-		http.StatusBadRequest,
-		http.StatusTooManyRequests,
-		http.StatusServiceUnavailable,
-		http.StatusInternalServerError,
+func TestClientSendGRPCError(t *testing.T) {
+	for _, code := range []codes.Code{
+		codes.Unavailable,
+		codes.DeadlineExceeded,
+		codes.ResourceExhausted,
 	} {
-		t.Run(fmt.Sprint(status), func(t *testing.T) {
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-				w.WriteHeader(status)
-			}))
-			defer server.Close()
-
-			client := NewClient(server.URL, time.Second)
+		t.Run(code.String(), func(t *testing.T) {
+			pushServer := &testPushServer{
+				err: status.Error(code, "test error"),
+			}
+			client, err := NewClient(startTestServer(t, pushServer), time.Second, nil, slog.Default())
+			if err != nil {
+				t.Fatalf("NewClient(): %v", err)
+			}
 			defer client.Close()
 
-			err := client.Send(context.Background(), "trip-123", "driver-123")
-			if err == nil {
-				t.Fatal("Send() error = nil, want HTTP error")
-			}
-			if !strings.Contains(err.Error(), fmt.Sprint(status)) {
-				t.Errorf("error %q does not contain status %d", err, status)
+			err = client.Send(context.Background(), "trip-123", "driver-123")
+			if status.Code(err) != code {
+				t.Errorf("status.Code() = %v, want %v; error: %v", status.Code(err), code, err)
 			}
 		})
 	}
 }
 
-func TestClientSendTransportError(t *testing.T) {
-	client := NewClient("http://127.0.0.1:1", time.Second)
+func TestClientSendTimeout(t *testing.T) {
+	pushServer := &testPushServer{}
+	client, err := NewClient(startTestServer(t, pushServer), time.Nanosecond, nil, slog.Default())
+	if err != nil {
+		t.Fatalf("NewClient(): %v", err)
+	}
 	defer client.Close()
 
-	err := client.Send(context.Background(), "trip-123", "driver-123")
-	if err == nil {
-		t.Fatal("Send() error = nil, want transport error")
-	}
-	if !strings.Contains(err.Error(), "push transport error") {
-		t.Errorf("unexpected error: %v", err)
+	err = client.Send(context.Background(), "trip-123", "driver-123")
+	if status.Code(err) != codes.DeadlineExceeded {
+		t.Errorf("status.Code() = %v, want DeadlineExceeded; error: %v", status.Code(err), err)
 	}
 }
